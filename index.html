@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sport i TV kanal-tjekliste – TvPakkerApp</title>
+<meta name="description" content="Sæt kryds ved den sport, du følger, og se hvilke mediehuse og platforme du skal have adgang til i Danmark. Gratis tjekliste fra TvPakkerApp.">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="favicon.png" type="image/png">
+<style>
+:root{--green:#2eb85c;--green-d:#1f8f47;--green-l:#e7f6ec;--ink:#141414;--black:#0a0a0a;--paper:#f6f8f6;--muted:#55605a;--line:#d9e0db;--white:#fff;--err:#9b1c1c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:var(--black);color:#e4e4e4;padding:14px 20px;border-bottom:4px solid var(--green)}
+header .wrap,main,footer .wrap{max-width:760px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:#e4e4e4;text-decoration:none;font-size:1.05rem}
+.brand img{width:36px;height:36px;border-radius:8px;display:block}
+main{padding:28px 20px 56px}
+h1{font-size:1.65rem;line-height:1.25;margin:0 0 10px}
+h2{font-size:1.15rem;margin:0 0 10px}
+.lead{color:var(--muted);margin:0 0 22px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 18px}
+.grid{display:grid;gap:14px}
+@media(min-width:620px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}}
+label{display:block;font-size:.82rem;font-weight:700;margin:0 0 6px}
+.hint{display:block;font-weight:500;color:var(--muted);font-size:.78rem;margin-top:2px}
+input[type=number],input[type=text]{width:100%;font:16px/1.4 inherit;font-family:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input:focus{outline:2px solid var(--green);outline-offset:1px}
+.unit{position:relative}.unit input{padding-right:4.4rem}
+.unit span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.85rem;pointer-events:none}
+.row{display:grid;grid-template-columns:1fr 150px 40px;gap:8px;align-items:center;margin:0 0 8px}
+.row button.rm{background:#eef1ef;color:var(--ink);padding:10px 0;width:40px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 0}
+button{appearance:none;border:0;border-radius:10px;padding:12px 18px;font:700 16px/1.2 inherit;font-family:inherit;cursor:pointer}
+button.main{background:var(--green);color:var(--black)}
+button.sec{background:#e8ece9;color:var(--ink)}
+button:focus{outline:2px solid var(--green-d);outline-offset:2px}
+#result{display:none}#result.show{display:block}
+.figs{display:grid;gap:10px;margin:0 0 12px}
+@media(min-width:540px){.figs{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}}
+.fig{background:var(--paper);border-radius:10px;padding:12px 14px}
+.fig.hl{background:var(--green-l);border:1px solid #bfe5cc}
+.fig .k{display:block;font-size:.78rem;color:var(--muted)}
+.fig .v{display:block;font-size:1.3rem;font-weight:750;margin-top:2px}
+.note{font-size:.9rem;color:var(--muted);margin:0 0 8px}
+.error{color:var(--err);font-size:.92rem}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.check{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+.check:last-child{border-bottom:0}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--green-d);flex:none}
+.check label{font-weight:600;margin:0;font-size:.98rem}
+.check small{display:block;color:var(--muted);font-weight:500}
+.tag{display:inline-block;background:var(--green-l);border:1px solid #bfe5cc;border-radius:999px;padding:3px 10px;margin:3px 4px 3px 0;font-size:.88rem}
+a{color:var(--green-d)}
+a.home{display:inline-block;margin-top:4px;font-weight:700}
+footer{border-top:1px solid var(--line);padding:18px 20px 28px;color:var(--muted);font-size:.88rem}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="brand"><img src="favicon.png" width="36" height="36" alt="">TvPakkerApp</span></div></header>
+<main>
+<h1>Sport i TV: kanal-tjekliste</h1>
+<p class="lead">Sportsrettighederne i Danmark er fordelt på flere mediehuse. Vælg de ligaer og løb, du vil se, og få en samlet liste over de platforme, du har brug for.</p>
+
+<div class="card">
+  <h2>1. Hvad vil du se?</h2>
+  <p class="note">Sæt kryds ved de sportsgrene, du følger. Fordelingen bygger på oversigten på TvPakkerApp. Rettigheder kan skifte og handles typisk for 3-5 år ad gangen.</p>
+  <div class="check"><input type="checkbox" id="s_superliga" data-g="vg,tv2" data-any="0"><label for="s_superliga">Superliga (fodbold)<small>Delt mellem Viaplay Group og TV 2 – alle kampe kræver begge</small></label></div>
+<div class="check"><input type="checkbox" id="s_pl" data-g="vg" data-any="0"><label for="s_pl">Premier League<small>Viaplay Group (Viaplay, udvalgte kampe på TV3+ og TV3 Max)</small></label></div>
+<div class="check"><input type="checkbox" id="s_cl" data-g="vg,tv2" data-any="0"><label for="s_cl">Champions League (fodbold)<small>Delt mellem Viaplay Group og TV 2</small></label></div>
+<div class="check"><input type="checkbox" id="s_el" data-g="tv2" data-any="0"><label for="s_el">Europa League og Conference League<small>Primært TV 2s platforme</small></label></div>
+<div class="check"><input type="checkbox" id="s_laliga" data-g="tv2" data-any="0"><label for="s_laliga">La Liga og Serie A<small>TV 2s kanaler og TV 2 Play</small></label></div>
+<div class="check"><input type="checkbox" id="s_bundesliga" data-g="vg" data-any="0"><label for="s_bundesliga">Bundesliga<small>Viaplay Group</small></label></div>
+<div class="check"><input type="checkbox" id="s_lands" data-g="tv2" data-any="0"><label for="s_lands">Herrelandsholdet: kvalifikation og Nations League<small>TV 2</small></label></div>
+<div class="check"><input type="checkbox" id="s_emvm" data-g="dr,tv2" data-any="0"><label for="s_emvm">EM og VM i fodbold (slutrunder)<small>Traditionelt delt mellem DR og TV 2</small></label></div>
+<div class="check"><input type="checkbox" id="s_f1" data-g="vg" data-any="0"><label for="s_f1">Formel 1<small>Viaplay Group (Viaplay, ofte også TV3+ eller TV3 Sport)</small></label></div>
+<div class="check"><input type="checkbox" id="s_motogp" data-g="vg" data-any="0"><label for="s_motogp">MotoGP<small>Viaplays platforme</small></label></div>
+<div class="check"><input type="checkbox" id="s_lemans" data-g="wbd" data-any="0"><label for="s_lemans">Le Mans 24 timer<small>Warner Bros. Discovery (Eurosport og Max)</small></label></div>
+<div class="check"><input type="checkbox" id="s_tdf" data-g="tv2,wbd" data-any="1"><label for="s_tdf">Tour de France<small>Både TV 2 og Eurosport/Max – én af dem er nok</small></label></div>
+<div class="check"><input type="checkbox" id="s_giro" data-g="wbd" data-any="0"><label for="s_giro">Giro d’Italia og Vuelta a España<small>Warner Bros. Discovery (Eurosport og Max)</small></label></div>
+<div class="check"><input type="checkbox" id="s_hb" data-g="tv2" data-any="0"><label for="s_hb">Håndbold: dansk liga og landshold<small>TV 2 (slutrunder ofte i samarbejde med DR)</small></label></div>
+<div class="check"><input type="checkbox" id="s_hbcl" data-g="vg,dr" data-any="0"><label for="s_hbcl">Champions League i håndbold<small>Delt mellem Viaplay Group og DR</small></label></div>
+<div class="check"><input type="checkbox" id="s_tennisgs" data-g="wbd" data-any="0"><label for="s_tennisgs">Tennis: Australian Open, French Open, US Open<small>Eurosport/Max</small></label></div>
+<div class="check"><input type="checkbox" id="s_wimb" data-g="tv2,dr" data-any="0"><label for="s_wimb">Tennis: Wimbledon<small>TV 2s platforme og DR</small></label></div>
+<div class="check"><input type="checkbox" id="s_nflnba" data-g="tv2" data-any="0"><label for="s_nflnba">NFL og NBA<small>TV 2 Sport og TV 2 Sport X</small></label></div>
+<div class="check"><input type="checkbox" id="s_nhl" data-g="vg" data-any="0"><label for="s_nhl">NHL (ishockey)<small>Viaplay</small></label></div>
+<div class="check"><input type="checkbox" id="s_golfpga" data-g="wbd" data-any="0"><label for="s_golfpga">Golf: PGA Tour og Majors<small>Eurosport/Max</small></label></div>
+<div class="check"><input type="checkbox" id="s_golfdp" data-g="vg" data-any="0"><label for="s_golfdp">Golf: DP World Tour og Ryder Cup<small>Typisk Viaplays platforme</small></label></div>
+  <div class="actions"><button type="button" class="main" id="go">Vis hvad du skal have adgang til</button><button type="button" class="sec" id="clr">Ryd</button></div>
+</div>
+<div id="result" class="card" aria-live="polite"></div>
+<div class="card">
+  <h2>2. Tjekliste før du vælger pakke</h2>
+  <div class="check"><input type="checkbox" id="c1"><label for="c1">Er de kanaler eller tjenester, jeg skal bruge, med i pakken?<small>Eller kan de tilvælges i en bland-selv-løsning?</small></label></div>
+  <div class="check"><input type="checkbox" id="c2"><label for="c2">Hvor lang er bindingen, og hvad er opsigelsesvarslet?</label></div>
+  <div class="check"><input type="checkbox" id="c3"><label for="c3">Hvad er den reelle månedspris efter en evt. introduktionsperiode?</label></div>
+  <div class="check"><input type="checkbox" id="c4"><label for="c4">Hvor mange samtidige streams tillader pakken?</label></div>
+  <div class="check"><input type="checkbox" id="c5"><label for="c5">Kræver løsningen TV-boks, parabol eller antenne – eller kan den ses i en app?</label></div>
+  <div class="check"><input type="checkbox" id="c6"><label for="c6">Hvornår udløber rettighedsaftalen for den liga, jeg betaler for?</label></div>
+</div>
+
+<p class="note">Værktøjet bruger kun de tal og valg, du selv indtaster. Det henter ingen priser fra nettet og er ikke et tilbud. Aktuelle priser og vilkår finder du hos udbyderen.</p>
+<p>Sammenlign TV-pakker, TV-udbydere og streamingtjenester på <a class="home" href="https://tvpakkerapp.dk/">TvPakkerApp</a></p>
+</main>
+<footer><div class="wrap">Et gratis værktøj fra TvPakkerApp. Ingen data gemmes på en server; alt regnes ud i din browser.</div></footer>
+<script>
+function num(v){v=String(v||'').trim().replace(/\s/g,'');if(v.indexOf(',')>=0)v=v.replace(/\./g,'').replace(',', '.');if(v==='')return null;const n=Number(v);return Number.isFinite(n)?n:null;}
+function kr(n){return n.toLocaleString('da-DK',{minimumFractionDigits:0,maximumFractionDigits:2})+' kr.';}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+const G={"vg": "Viaplay Group – Viaplay, TV3+, TV3 Sport, TV3 Max", "tv2": "TV 2 – TV 2 Sport, TV 2 Sport X, TV 2 Play", "wbd": "Warner Bros. Discovery – Kanal 5, 6’eren, Eurosport 1 og 2, Max", "dr": "DR – public service, gratis"};
+const box=document.getElementById('result');
+const KEY='tvpakkerapp-sport';
+function save(){const s={};document.querySelectorAll('input[type=checkbox]').forEach(c=>s[c.id]=c.checked);try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}}
+try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');Object.keys(s).forEach(k=>{const c=document.getElementById(k);if(c)c.checked=!!s[k];});}catch(e){}
+document.querySelectorAll('input[type=checkbox]').forEach(c=>c.addEventListener('change',save));
+document.getElementById('go').onclick=()=>{
+ const sel=[...document.querySelectorAll('input[id^=s_]:checked')];
+ if(!sel.length){box.className='card show';box.innerHTML='<p class="error">Sæt kryds ved mindst én sportsgren.</p>';return;}
+ const need={},either=[];
+ sel.forEach(c=>{const gs=c.dataset.g.split(',');const name=c.nextElementSibling.firstChild.textContent;
+   if(c.dataset.any==='1'){either.push([name,gs]);return;}
+   gs.forEach(g=>{(need[g]=need[g]||[]).push(name);});});
+ either.forEach(([name,gs])=>{ const have=gs.find(g=>need[g]); if(have){need[have].push(name);} else { (need[gs[0]]=need[gs[0]]||[]).push(name+' (eller '+G[gs[1]].split(' – ')[0]+')'); } });
+ const keys=Object.keys(need);
+ let h='<h2>Det skal du have adgang til</h2><p class="note">'+sel.length+' sportsgrene valgt · '+keys.length+' mediehuse/platforme.</p><table><thead><tr><th>Platform</th><th>Dækker</th></tr></thead><tbody>';
+ keys.forEach(k=>{h+='<tr><td><strong>'+esc(G[k])+'</strong></td><td>'+need[k].map(n=>'<span class="tag">'+esc(n)+'</span>').join('')+'</td></tr>';});
+ h+='</tbody></table>';
+ if(keys.length>1)h+='<p class="note">Du skal bruge flere platforme. Se efter en TV-pakke eller bland-selv-løsning, der samler dem – eller abonnér direkte på streamingtjenesterne efter sæson.</p>';
+ box.className='card show';box.innerHTML=h;};
+document.getElementById('clr').onclick=()=>{document.querySelectorAll('input[id^=s_]').forEach(c=>c.checked=false);save();box.className='';box.innerHTML='';};
+
+</script>
+</body>
+</html>
